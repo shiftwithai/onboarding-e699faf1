@@ -7,7 +7,7 @@ on:
     branches: ["main"]
 
 jobs:
-  checks:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -16,8 +16,20 @@ jobs:
       - name: Lint
         run: make lint
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Test
         run: make test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Build
         run: make build
